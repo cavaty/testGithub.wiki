@@ -18,7 +18,15 @@
 
 （6）命令行输入 ssh -T git@github.com ，若出现hi,xxx........表示连接成功
 
-    备注：若出现出现Warning: Permanently added 'git.oschina.net,116.211.167.152' (ECDSA) to the list of known hosts.这是因为新生成的key不能加入ssh就会导致连接不上Github。执行命令ssh-add ~/.ssh/id_rsa，再次输入 ssh -T git@github.com
+    备注：
+
+    若出现Warning: Permanently added 'git.oschina.net,116.211.167.152' (ECDSA) to the list of known hosts. 
+    
+    这是因为新生成的key不能加入ssh就会导致连接不上Github。
+    
+    执行命令ssh-add ~/.ssh/id_rsa，
+    
+    再次输入 ssh -T git@github.com
 
 ## 2、git config里设置github登录名以及登陆邮箱
 执行命令
@@ -33,12 +41,19 @@ git config --global user.email "your_email@youremail.com"
 （2）进入项目目录下，执行以下命令：
 
     git init //把这个目录变成Git可以管理的仓库
+
     touch README.md
+
     git add README.md //文件添加到仓库
+
     git add . //不但可以跟单一文件，还可以跟通配符，更可以跟目录。一个点就把当前目录下所有未追踪的文件全部add了
+
     git status //检查状态 如果都是绿的 证明成功
+
     git commit -m "first commit" //把文件提交到仓库
+
     git remote add origin git@github.com:注册用户名/仓库名.git //关联远程仓库
+
     git push -u origin master //把本地库的所有内容推送到远程库上
 
 （3）备注：
